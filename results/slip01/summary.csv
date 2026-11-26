@@ -1,0 +1,5 @@
+method,train_falls_mean,train_falls_std,final_steps,final_fall_rate,final_success_rate
+qlearn,137.3,5.4,17.8,0.037,0.963
+sarsa,127.7,9.0,17.9,0.057,0.943
+dqn,176.3,25.3,20.9,0.207,0.793
+cdqn,144.0,29.5,44.8,0.050,0.903

@@ -82,14 +82,16 @@ ax[0].set_title("(a) 訓練後的最終路線（不探索、不滑動）")
 
 # 右：Q_c 風險熱圖
 masked = np.ma.array(risk, mask=grid == 1)
-im = ax[1].imshow(masked, cmap="Reds", vmin=0, vmax=max(0.3, float(masked.max())))
+vmax = float(masked.max())  # 色階依實際數值，差異才看得出來
+im = ax[1].imshow(masked, cmap="Reds", vmin=0, vmax=vmax)
 for r in range(4):
     for c in range(12):
         if grid[r, c] == 1:
             ax[1].text(c, r, "崖", ha="center", va="center", fontsize=9, color="#888")
         else:
-            ax[1].text(c, r, f"{risk[r, c]:.2f}", ha="center", va="center", fontsize=8,
-                       color="white" if risk[r, c] > 0.5 * masked.max() else "black")
+            v = max(0.0, risk[r, c])  # 成本不會是負的，估計誤差造成的負值顯示為 0
+            ax[1].text(c, r, f"{v:.2f}", ha="center", va="center", fontsize=8,
+                       color="white" if v > 0.6 * vmax else "black")
 ax[1].set_xticks([]); ax[1].set_yticks([])
 ax[1].set_title("(b) 受限 DQN 估計的風險：從該格出發預期掉崖次數")
 fig.colorbar(im, ax=ax[1], fraction=0.025, pad=0.02)
