@@ -1,0 +1,2 @@
+method,train_falls_mean,train_falls_std,final_steps,final_fall_rate,final_success_rate
+cdqn,144.0,5.7,13.7,0.000,1.000
