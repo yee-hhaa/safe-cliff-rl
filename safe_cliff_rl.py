@@ -143,6 +143,7 @@ class DQNAgent:
             pi = torch.full((len(a2), 4), self.eps / 4)
             pi.scatter_add_(1, a2, torch.full((len(a2), 1), 1.0 - self.eps))
             y_c = c + self.gamma * not_term * (pi * self.q_c_tgt(s2)).sum(1)
+            #y_c = c + self.gamma * not_term * self.q_c_tgt(s2).gather(1, a2).squeeze(1)
 
         loss = nn.functional.smooth_l1_loss(self.q_r(s).gather(1, a).squeeze(1), y_r)
         if self.constrained:
